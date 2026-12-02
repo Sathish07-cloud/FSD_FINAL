@@ -1,0 +1,30 @@
+const express = require("express");
+require("dotenv").config();
+const app = express();
+const data = require("./db/db");
+const cors = require("cors");
+const authRoutes = require("./routes/auth");
+const taskRoutes = require("./routes/task");
+const userRoutes = require("./routes/user");
+data.connect();
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+app.use(
+  cors({
+    origin: "*",
+  }),
+);
+app.use("/api/v1/auth", authRoutes);
+app.use("/api/v1/task", taskRoutes);
+app.use("/api/v1/user", userRoutes);
+app.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "The data is running properly",
+  });
+});
+
+app.listen(20000, async () => {
+  console.log("APP is running");
+});
